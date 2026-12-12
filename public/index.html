@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BIDWAR connects live auction rooms to real IPL 2027 franchise and player data. Create a room, bid with friends, and build the strongest squad."
+    />
+    <title>BIDWAR — Build your XI. Own the room.</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8ff3d'/%3E%3Cg fill='none' stroke='%23071008' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m38 35-20 20a5.7 5.7 0 0 1-8-8l20-20'/%3E%3Cpath d='m43 43 15-15M22 22l15-15M25 19l20 20M55 55H40'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9" />
+      </symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+      </symbol>
+      <symbol id="icon-cpu" viewBox="0 0 24 24">
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+        <path d="M10 10h4v4h-4z" />
+      </symbol>
+      <symbol id="icon-trophy" viewBox="0 0 24 24">
+        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+        <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" />
+      </symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24">
+        <path d="m13 2-9 12h7l-1 8 10-13h-7l0-7Z" />
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="m8 5 11 7-11 7V5Z" />
+      </symbol>
+      <symbol id="icon-sound" viewBox="0 0 24 24">
+        <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+      </symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.36.36.7.6 1 .3.3.7.4 1.1.4H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.6Z" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="icon-gavel" viewBox="0 0 24 24">
+        <path d="m14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10" />
+        <path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 21h-6" />
+      </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24">
+        <path d="M9 4H5v16h4V4ZM19 4h-4v16h4V4Z" />
+      </symbol>
+      <symbol id="icon-skip" viewBox="0 0 24 24">
+        <path d="m5 4 10 8-10 8V4ZM19 5v14" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3Z" />
+        <path d="m19 15 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15Z" />
+      </symbol>
+      <symbol id="icon-coin" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M14.5 9.2A3 3 0 0 0 9 11c0 3 6 1.5 6 4.5a3 3 0 0 1-5.5 1.3M12 6v12" />
+      </symbol>
+      <symbol id="icon-bat" viewBox="0 0 24 24">
+        <path d="m5 19 7-7M4 20l-1 1M12 12l6.5-6.5a2.1 2.1 0 0 1 3 3L15 15l-3-3Z" />
+      </symbol>
+      <symbol id="icon-ball" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8.5 4.7c3.6 3.6 2.4 11-1.8 14.5M15.5 4.7c-3.6 3.6-2.4 11 1.8 14.5M3.4 9.8c5 1 12.2-1.7 14.6-4.5M6 18.7c4.3-2.7 10.3-2 14.6 1" />
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+      </symbol>
+    </svg>
+
+    <div class="grain" aria-hidden="true"></div>
+
+    <div id="landingView" class="view">
+      <div class="landing-glow landing-glow--one" aria-hidden="true"></div>
+      <div class="landing-glow landing-glow--two" aria-hidden="true"></div>
+
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="BIDWAR home">
+          <span class="brand__mark">
+            <svg><use href="#icon-gavel"></use></svg>
+          </span>
+          <span class="brand__name">BID<span>WAR</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#auctions">Auctions</a>
+          <a href="#teams">Franchises</a>
+          <a href="#how">How it works</a>
+          <a href="#leaderboard">Leaderboard</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="btn btn--ghost btn--small" data-open="join">Join a room</button>
+          <button class="btn btn--lime btn--small" data-open="create">
+            <svg><use href="#icon-plus"></use></svg>
+            Create room
+          </button>
+        </div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" id="auctions">
+          <div class="hero__copy">
+            <div class="eyebrow">
+              <span class="live-pill"><span class="live-dot"></span> Live now</span>
+              <span class="eyebrow__text">12,408 managers in an auction</span>
+            </div>
+
+            <h1>Build your XI.<br /><span>Own the room.</span></h1>
+
+            <p class="hero__lede">
+              A live IPL 2027 auction for group chats. Create a room, pick your
+              franchise, and bid against friends or server-controlled CPU rivals.
+            </p>
+
+            <div class="hero__actions">
+              <button class="btn btn--lime btn--large" data-open="create">
+                Create an auction
+                <svg><use href="#icon-arrow-up-right"></use></svg>
+              </button>
+              <button class="btn btn--glass btn--large" data-open="join">
+                <span class="code-key">#</span>
+                Join with a code
+              </button>
+            </div>
+
+            <div class="hero__proof">
+              <div class="avatar-stack" aria-hidden="true">
+                <span style="--a: #ffc857">AR</span>
+                <span style="--a: #48e5ff">MK</span>
+                <span style="--a: #c8ff3d">SV</span>
+                <span style="--a: #ff7da0">+8</span>
+              </div>
+              <div>
+                <div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div>
+                <p><strong>4.9</strong> from 2,000+ room hosts</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual" aria-label="Preview of a live auction room">
+            <div class="field-lines" aria-hidden="true">
+              <span class="field-line field-line--vertical"></span>
+              <span class="field-line field-line--horizontal"></span>
+              <span class="field-circle"></span>
+              <span class="field-crease field-crease--top"></span>
+              <span class="field-crease field-crease--bottom"></span>
+            </div>
+
+            <div class="auction-window">
+              <div class="window-top">
+                <div class="window-live"><span class="live-dot"></span> Live auction</div>
+                <div class="window-room">
+                  <span class="window-room__label">Room</span>
+                  <span class="window-room__code">BID-4821</span>
+                </div>
+              </div>
+
+              <div class="window-player">
+                <div class="window-avatar">
+                  <span>AR</span>
+                  <span class="window-avatar__ring"></span>
+                  <span class="window-avatar__ring window-avatar__ring--two"></span>
+                </div>
+                <div class="window-player__info">
+                  <span class="tag tag--lime">Marquee batter</span>
+                  <h3>Arjun Rathore</h3>
+                  <p>India · 27 · RHB</p>
+                  <div class="window-stats">
+                    <span><b>148</b> mat</span>
+                    <span><b>4,862</b> runs</span>
+                    <span><b>148.2</b> SR</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="window-bid">
+                <div>
+                  <span class="window-bid__label">Current bid</span>
+                  <strong>₹14.25 <small>Cr</small></strong>
+                </div>
+                <div class="window-bid__leader">
+                  <span class="mini-crest" style="--team: #2f7bff">M</span>
+                  <span><small>Leading</small>Mumbai Monarchs</span>
+                </div>
+                <div class="window-timer">
+                  <span>08</span>
+                  <small>sec</small>
+                </div>
+              </div>
+
+              <div class="window-controls" aria-hidden="true">
+                <span>+ ₹25L</span>
+                <span>+ ₹50L</span>
+                <span class="window-controls__primary">+ ₹1 Cr</span>
+              </div>
+
+              <div class="window-feed">
+                <div class="feed-row">
+                  <span class="mini-crest" style="--team: #ffc72c">C</span>
+                  <span class="feed-row__team">Chennai Chargers</span>
+                  <strong>₹14.25 Cr</strong>
+                  <span class="feed-row__time">2s</span>
+                </div>
+                <div class="feed-row">
+                  <span class="mini-crest" style="--team: #f04438">B</span>
+                  <span class="feed-row__team">Bengaluru Bolts</span>
+                  <strong>₹13.75 Cr</strong>
+                  <span class="feed-row__time">6s</span>
+                </div>
+                <div class="feed-row">
+                  <span class="mini-crest" style="--team: #a855f7">K</span>
+                  <span class="feed-row__team">Kolkata Kings</span>
+                  <strong>₹13.25 Cr</strong>
+                  <span class="feed-row__time">9s</span>
+                </div>
+              </div>
+
+              <div class="window-bottom">
+                <span><span class="live-dot"></span> 3 bidders</span>
+                <div class="window-progress"><span></span></div>
+                <span>Lot 04 / 20</span>
+              </div>
+            </div>
+
+            <div class="float-card float-card--cpu">
+              <span class="float-card__icon"><svg><use href="#icon-cpu"></use></svg></span>
+              <div>
+                <strong>CPU rival outbid you</strong>
+                <p>Delhi Dynamos · ₹14.50 Cr</p>
+              </div>
+            </div>
+
+            <div class="float-card float-card--purse">
+              <span class="float-card__icon float-card__icon--lime"><svg><use href="#icon-coin"></use></svg></span>
+              <div>
+                <strong>₹62.5 Cr</strong>
+                <p>Purse remaining</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker__track">
+            <span><b>Mumbai Monarchs</b> bought Arjun Rathore for ₹14.25 Cr</span>
+            <span class="ticker__dot">✦</span>
+            <span><b>Room preview</b> · 10 IPL franchises · 282 auction lots</span>
+            <span class="ticker__dot">✦</span>
+            <span><b>Chennai Chargers</b> leads the room</span>
+            <span class="ticker__dot">✦</span>
+            <span><b>2,481</b> auctions played today</span>
+            <span class="ticker__dot">✦</span>
+            <span><b>Mumbai Monarchs</b> bought Arjun Rathore for ₹14.25 Cr</span>
+            <span class="ticker__dot">✦</span>
+            <span><b>Room preview</b> · 10 IPL franchises · 282 auction lots</span>
+            <span class="ticker__dot">✦</span>
+          </div>
+        </div>
+
+        <section class="section teams-section" id="teams">
+          <div class="section-head">
+            <div>
+              <span class="kicker">Choose your side</span>
+              <h2>Ten franchises.<br /><span>One auction table.</span></h2>
+            </div>
+            <p>
+              Every squad starts with the same purse. Pick a badge, set your room,
+              and make the room play your game.
+            </p>
+          </div>
+
+          <div class="team-grid" id="landingTeamGrid"></div>
+        </section>
+
+        <section class="section feature-section" id="how">
+          <div class="section-head">
+            <div>
+              <span class="kicker">Built for the group chat</span>
+              <h2>Less setup. <span>More sledging.</span></h2>
+            </div>
+            <p>
+              A proper auction experience in under 30 seconds. No spreadsheets,
+              no manual bidding, no “who’s turn was that?”
+            </p>
+          </div>
+
+          <div class="bento">
+            <article class="bento-card bento-card--room">
+              <div class="bento-copy">
+                <span class="tag tag--lime">Room control</span>
+                <h3>You set the rules.</h3>
+                <p>
+                  Pick the purse, squad size, timer and CPU difficulty. Every
+                  room gets its own code and its own bragging rights.
+                </p>
+                <ul class="check-list">
+                  <li><svg><use href="#icon-check"></use></svg> Private room codes</li>
+                  <li><svg><use href="#icon-check"></use></svg> Friends + CPU fill</li>
+                  <li><svg><use href="#icon-check"></use></svg> Auto-run auctioneer</li>
+                </ul>
+              </div>
+              <div class="room-visual" aria-hidden="true">
+                <div class="room-visual__top">
+                  <span>Room settings</span>
+                  <span class="room-visual__live"><span class="live-dot"></span> Live</span>
+                </div>
+                <div class="setting-row">
+                  <span>Purse</span>
+                  <div class="setting-pills">
+                    <span>₹80 Cr</span><span class="is-active">₹100 Cr</span><span>₹120 Cr</span>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <span>Bid timer</span>
+                  <div class="setting-pills">
+                    <span>8s</span><span class="is-active">12s</span><span>15s</span>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <span>CPU rivals</span>
+                  <div class="toggle is-on"><span></span></div>
+                </div>
+                <div class="room-visual__footer">
+                  <span class="mini-avatar" style="--a: #ffc857">AR</span>
+                  <span class="mini-avatar" style="--a: #48e5ff">MK</span>
+                  <span class="mini-avatar" style="--a: #c8ff3d">SV</span>
+                  <span class="mini-avatar mini-avatar--cpu"><svg><use href="#icon-cpu"></use></svg></span>
+                  <span class="room-visual__code">CODE · BID-4821</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--cpu">
+              <span class="tag tag--cyan">CPU rivals</span>
+              <h3>They don’t just fill seats.</h3>
+              <p>
+                Three AI temperaments read the room, protect their purse and
+                snipe the player you wanted.
+              </p>
+              <div class="cpu-visual" aria-hidden="true">
+                <div class="cpu-orbit cpu-orbit--one"><span>₹</span></div>
+                <div class="cpu-orbit cpu-orbit--two"><svg><use href="#icon-cpu"></use></svg></div>
+                <div class="cpu-orbit cpu-orbit--three"><span>+1</span></div>
+                <div class="cpu-core"><svg><use href="#icon-cpu"></use></svg></div>
+              </div>
+              <div class="cpu-levels">
+                <span>Casual</span><span class="is-active">Sharp</span><span>Ruthless</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--squad">
+              <span class="tag tag--gold">Squad IQ</span>
+              <h3>Build a team, not a collection.</h3>
+              <p>Live balance checks show where your XI is strong — and where it’s exposed.</p>
+              <div class="squad-visual" aria-hidden="true">
+                <div class="rating-ring">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" class="ring-track"></circle>
+                    <circle cx="60" cy="60" r="50" class="ring-value"></circle>
+                  </svg>
+                  <div><strong>86</strong><span>Squad IQ</span></div>
+                </div>
+                <div class="squad-bars">
+                  <div><span>Batting</span><i style="--w: 88%"></i><b>88</b></div>
+                  <div><span>Bowling</span><i style="--w: 82%"></i><b>82</b></div>
+                  <div><span>Balance</span><i style="--w: 74%"></i><b>74</b></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--match">
+              <span class="tag tag--pink">Match day</span>
+              <h3>Then compare your squad points.</h3>
+              <p>Simulate the final against your friends’ XIs and let the scoreboard do the talking.</p>
+              <div class="scoreboard" aria-hidden="true">
+                <div class="scoreboard__team">
+                  <span class="mini-crest" style="--team: #2f7bff">M</span>
+                  <div><strong>Mumbai</strong><span>186/5 · 20 ov</span></div>
+                </div>
+                <span class="scoreboard__vs">VS</span>
+                <div class="scoreboard__team scoreboard__team--right">
+                  <div><strong>Chennai</strong><span>172/8 · 20 ov</span></div>
+                  <span class="mini-crest" style="--team: #ffc72c">C</span>
+                </div>
+                <div class="scoreboard__result">Monarchs win by 14 runs</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section steps-section">
+          <div class="steps-intro">
+            <span class="kicker">Three steps to the final bid</span>
+            <h2>From group chat<br />to <span>auction room.</span></h2>
+            <p>Create an account, join a room, and start bidding on the real player pool.</p>
+            <button class="btn btn--lime" data-open="create">
+              Start your room
+              <svg><use href="#icon-arrow-up-right"></use></svg>
+            </button>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step__number">01</span>
+              <div class="step__icon"><svg><use href="#icon-settings"></use></svg></div>
+              <h3>Set the room</h3>
+              <p>Name it, pick your franchise, choose the purse and invite the group.</p>
+            </article>
+            <article class="step">
+              <span class="step__number">02</span>
+              <div class="step__icon"><svg><use href="#icon-gavel"></use></svg></div>
+              <h3>Bid live</h3>
+              <p>Outbid friends, read the CPU room and build your XI one lot at a time.</p>
+            </article>
+            <article class="step">
+              <span class="step__number">03</span>
+              <div class="step__icon"><svg><use href="#icon-trophy"></use></svg></div>
+              <h3>Win the room</h3>
+              <p>Build a squad, meet department minimums, and compete on real player points.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section leaderboard-section" id="leaderboard">
+          <div class="leaderboard-card">
+            <div class="leaderboard-card__copy">
+              <span class="kicker">This week’s room leaders</span>
+              <h2>The room is <span>watching.</span></h2>
+              <p>Climb the weekly auction table. Highest squad IQ takes the crown.</p>
+              <button class="btn btn--glass" data-open="join">
+                Join a live room
+                <svg><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+            <div class="leaderboard">
+              <div class="leader-row leader-row--head">
+                <span>#</span><span>Manager</span><span>Franchise</span><span>Squad IQ</span>
+              </div>
+              <div class="leader-row leader-row--first">
+                <span>01</span>
+                <span class="leader-row__person"><span class="mini-avatar" style="--a: #c8ff3d">AK</span> AuctionKing</span>
+                <span>Mumbai Monarchs</span>
+                <strong>94</strong>
+              </div>
+              <div class="leader-row">
+                <span>02</span>
+                <span class="leader-row__person"><span class="mini-avatar" style="--a: #ffc857">SV</span> SixerVibes</span>
+                <span>Chennai Chargers</span>
+                <strong>91</strong>
+              </div>
+              <div class="leader-row">
+                <span>03</span>
+                <span class="leader-row__person"><span class="mini-avatar" style="--a: #48e5ff">MK</span> MidOffMafia</span>
+                <span>Delhi Dynamos</span>
+                <strong>89</strong>
+              </div>
+              <div class="leader-row">
+                <span>04</span>
+                <span class="leader-row__person"><span class="mini-avatar" style="--a: #ff7da0">RS</span> ReverseSweep</span>
+                <span>Kolkata Kings</span>
+                <strong>87</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section final-cta">
+          <div class="final-cta__field" aria-hidden="true"></div>
+          <div class="final-cta__content">
+            <span class="kicker">The paddle is in your hand</span>
+            <h2>Your mates are already<br /><span>in the room.</span></h2>
+            <p>Create a room in 30 seconds. First bid is on the house.</p>
+            <div class="final-cta__actions">
+              <button class="btn btn--lime btn--large" data-open="create">
+                Create an auction
+                <svg><use href="#icon-arrow-up-right"></use></svg>
+              </button>
+              <button class="btn btn--glass btn--large" data-open="join">Join with a code</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer__brand">
+          <a class="brand brand--footer" href="#">
+            <span class="brand__mark"><svg><use href="#icon-gavel"></use></svg></span>
+            <span class="brand__name">BID<span>WAR</span></span>
+          </a>
+          <p>Mock auctions for real bragging rights.</p>
+        </div>
+        <div class="site-footer__links">
+          <div><span>Game</span><a href="#auctions">Auctions</a><a href="#teams">Franchises</a><a href="#leaderboard">Leaderboard</a></div>
+          <div><span>Info</span><a href="#how">How it works</a><a href="#">Fair play</a><a href="#">Support</a></div>
+          <div><span>Follow</span><a href="#">Instagram</a><a href="#">Discord</a><a href="#">X / Twitter</a></div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>© 2026 BIDWAR. A fan-made auction experience. Not affiliated with the IPL or any franchise.</p>
+          <p>Made for the group chat.</p>
+        </div>
+      </footer>
+    </div>
+
+    <div id="auctionView" class="view auction-view" hidden>
+      <header class="auction-header">
+        <div class="auction-header__left">
+          <a class="brand brand--auction" href="#" id="exitAuction" aria-label="Exit auction">
+            <span class="brand__mark"><svg><use href="#icon-gavel"></use></svg></span>
+            <span class="brand__name">BID<span>WAR</span></span>
+          </a>
+          <span class="header-divider"></span>
+          <div class="room-chip">
+            <span class="live-dot"></span>
+            <div><strong id="auctionRoomName">Friday Night Cricket</strong><small id="auctionRoomCode">ROOM · BID-4821</small></div>
+          </div>
+        </div>
+
+        <div class="auction-header__center">
+          <span class="auction-status"><span class="live-dot"></span> LIVE</span>
+          <span id="auctionLotStatus">Lot 01 of 20</span>
+        </div>
+
+        <div class="auction-header__right">
+          <div class="purse-chip">
+            <span>Your purse</span>
+            <strong id="headerPurse">₹100.00 Cr</strong>
+          </div>
+          <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">
+            <svg><use href="#icon-sound"></use></svg>
+          </button>
+          <button class="icon-btn" id="settingsToggle" aria-label="Auction settings" title="Auction settings">
+            <svg><use href="#icon-settings"></use></svg>
+          </button>
+          <button class="btn btn--ghost btn--small auction-exit" id="exitAuctionBtn">Leave room</button>
+        </div>
+      </header>
+
+      <div class="auction-layout">
+        <aside class="lot-rail">
+          <div class="rail-heading">
+            <div><span>Auction pool</span><strong id="lotRailCount">282 lots</strong></div>
+            <span class="rail-heading__round" id="railRound">Round 1</span>
+          </div>
+          <div class="lot-list" id="lotList"></div>
+          <div class="rail-tip">
+            <span class="rail-tip__icon"><svg><use href="#icon-sparkles"></use></svg></span>
+            <p><strong>Room tip</strong>Prices spike after a marquee lot. Keep ₹18 Cr in reserve for the death overs.</p>
+          </div>
+        </aside>
+
+        <main class="auction-stage">
+          <div class="stage-topline">
+            <span id="stageLotLabel">LOT 01 / 20</span>
+            <span class="stage-topline__round" id="stageRound">ROUND 1 · MARQUEE</span>
+            <span class="stage-topline__live"><span class="live-dot"></span> ON THE BLOCK</span>
+          </div>
+
+          <div class="player-stage">
+            <div class="player-portrait" id="playerPortrait">
+              <div class="portrait-grid" aria-hidden="true"></div>
+              <img class="portrait-image" id="playerImage" src="" alt="${playerName}" loading="lazy">
+              <span class="portrait-initials" id="playerInitials">AR</span>
+              <span class="portrait-number" id="playerNumber">07</span>
+              <div class="portrait-glow" aria-hidden="true"></div>
+              <span class="portrait-role" id="playerRoleIcon"><svg><use href="#icon-bat"></use></svg></span>
+            </div>
+
+            <div class="player-details">
+              <div class="player-tags">
+                <span class="tag tag--lime" id="playerTier">MARQUEE</span>
+                <span class="tag tag--outline" id="playerRole">Batter</span>
+                <span class="tag tag--outline" id="playerCountry">🇮🇳 India</span>
+              </div>
+              <h1 id="playerName">Arjun Rathore</h1>
+              <p class="player-meta" id="playerMeta">27 years · Right-hand bat · Top order</p>
+
+              <div class="player-stats" id="playerStats">
+                <div><span>Matches</span><strong>148</strong></div>
+                <div><span>Runs</span><strong>4,862</strong></div>
+                <div><span>Strike rate</span><strong>148.2</strong></div>
+                <div><span>Average</span><strong>36.4</strong></div>
+              </div>
+
+              <div class="base-price">
+                <span>Base price</span>
+                <strong id="basePrice">₹2.00 Cr</strong>
+                <span class="base-price__line"></span>
+                <span class="base-price__note" id="playerNote">The room’s most wanted batter</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bidding-panel">
+            <div class="bid-summary">
+              <div class="bid-summary__top">
+                <span>Current bid</span>
+                <span class="bid-summary__timer" id="timerText">12s</span>
+              </div>
+              <strong class="current-bid" id="currentBid">₹2.00 Cr</strong>
+              <div class="leading-bidder" id="leadingBidder">
+                <span class="mini-crest" style="--team: #2f7bff">M</span>
+                <div><small>Leading</small><span>Mumbai Monarchs</span></div>
+              </div>
+            </div>
+
+            <div class="timer-wrap">
+              <div class="timer-ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="timer-track" cx="60" cy="60" r="52"></circle>
+                  <circle class="timer-value" id="timerCircle" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <div class="timer-ring__content">
+                  <strong id="timerNumber">12</strong>
+                  <span>seconds</span>
+                </div>
+              </div>
+              <div class="timer-ring__label" id="timerLabel">Bidding open</div>
+            </div>
+
+            <div class="bid-actions">
+              <section class="duel-panel" aria-live="polite">
+                <div class="duel-panel__heading">
+                  <strong>Bidding duel</strong>
+                  <span id="duelStatus">Open slots</span>
+                </div>
+                <div id="duelParticipants" class="duel-panel__participants"></div>
+                <div id="duelQueue" class="duel-panel__queue"></div>
+                <div class="duel-panel__actions" id="duelAvailability">Place a bid to take an open slot.</div>
+              </section>
+              <div class="bid-actions__label">
+                <span>Place your bid</span>
+                <span class="bid-actions__hint" id="bidHint">You’re not leading yet</span>
+              </div>
+              <div class="quick-bids">
+                <button class="quick-bid" data-increment="0.25"><span>+</span>₹25L</button>
+                <button class="quick-bid" data-increment="0.5"><span>+</span>₹50L</button>
+                <button class="quick-bid quick-bid--primary" data-increment="1"><span>+</span>₹1 Cr</button>
+              </div>
+              <div class="bid-actions__footer">
+                <button class="text-btn" id="passLot"><svg><use href="#icon-skip"></use></svg> Pass this lot</button>
+                <span class="bid-actions__balance" id="maxBidLabel">Max bid ₹100.00 Cr</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="feed-panel">
+            <div class="feed-panel__head">
+              <span>Bid history</span>
+              <span class="feed-panel__live"><span class="live-dot"></span> Live</span>
+            </div>
+            <div class="bid-feed" id="bidFeed">
+              <div class="bid-feed__empty">Waiting for the first bid…</div>
+            </div>
+          </div>
+
+          <div class="pulse-strip">
+            <div class="pulse-card">
+              <span>Room pulse</span>
+              <strong id="pulseBidders">0 bidders</strong>
+              <small id="pulseTeams">10 teams in the room</small>
+            </div>
+            <div class="pulse-card">
+              <span>Squad needs</span>
+              <strong id="pulseNeeds">11 slots open</strong>
+              <small id="pulseRoles">Batting · Pace · Spin</small>
+            </div>
+            <div class="pulse-card">
+              <span>Purse plan</span>
+              <strong id="pulseBudget">₹100.00 Cr</strong>
+              <small id="pulseAvg">₹9.09 Cr avg / slot</small>
+            </div>
+          </div>
+
+          <div class="sold-banner" id="soldBanner" hidden>
+            <div class="sold-banner__content">
+              <span class="sold-banner__eyebrow" id="soldEyebrow">SOLD</span>
+              <h2 id="soldHeadline">Arjun Rathore</h2>
+              <p id="soldSubline">goes to Mumbai Monarchs for ₹14.25 Cr</p>
+              <div class="sold-banner__team" id="soldTeam">
+                <span class="mini-crest" style="--team: #2f7bff">M</span>
+                <span>Mumbai Monarchs</span>
+              </div>
+              <button class="btn btn--lime" id="nextLotBtn">
+                Next lot
+                <svg><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+            <div class="sold-confetti" aria-hidden="true" id="soldConfetti"></div>
+          </div>
+        </main>
+
+        <aside class="teams-rail">
+          <div class="rail-heading">
+            <div><span>Franchises</span><strong id="teamCount">10 teams</strong></div>
+            <span class="rail-heading__round">Live purses</span>
+          </div>
+          <div class="team-list" id="auctionTeamList"></div>
+
+          <div class="squad-card">
+            <div class="squad-card__head">
+              <div><span>Your squad</span><strong id="squadCount">0 / 11</strong></div>
+              <span class="squad-card__rating" id="squadRating">—</span>
+            </div>
+            <div class="squad-slots" id="squadSlots"></div>
+            <div class="squad-card__footer">
+              <span><span class="live-dot"></span> Building your XI</span>
+              <button class="text-btn text-btn--lime" id="viewSquadBtn">View squad <svg><use href="#icon-arrow-right"></use></svg></button>
+            </div>
+          </div>
+
+          <div class="room-note">
+            <span class="room-note__icon"><svg><use href="#icon-shield"></use></svg></span>
+            <p><strong>Fair play is on.</strong> Bids are final. Purse can’t go negative. No paddle tampering.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="auction-footer">
+        <div class="auction-activity">
+          <span class="auction-activity__pulse"><span class="live-dot"></span></span>
+          <span id="activityText">Mumbai Monarchs joined the room</span>
+        </div>
+        <div class="auction-footer__actions">
+          <button class="btn btn--ghost btn--small" id="pauseAuction">
+            <svg><use href="#icon-pause"></use></svg>
+            Pause
+          </button>
+          <button class="btn btn--ghost btn--small" id="skipAuction">
+            <svg><use href="#icon-skip"></use></svg>
+            Skip lot
+          </button>
+          <button class="btn btn--lime btn--small" id="footerNextLot" hidden>
+            Next lot
+            <svg><use href="#icon-arrow-right"></use></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <div class="modal-layer" id="authModal" hidden>
+      <div class="modal-scrim" data-close-modal="auth"></div>
+      <div class="modal modal--join" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="modal__close" data-close-modal="auth" aria-label="Close sign in dialog">
+          <svg><use href="#icon-close"></use></svg>
+        </button>
+        <div class="join-icon"><svg><use href="#icon-shield"></use></svg></div>
+        <div class="modal__eyebrow"><span class="live-dot"></span> Secure auction account</div>
+        <h2 id="authTitle">Sign in to bid.</h2>
+        <p class="modal__lede">Your auction rooms and bids are saved on the server.</p>
+        <label class="field" id="authNameField">
+          <span class="field__label">Name</span>
+          <input id="authName" type="text" maxlength="80" autocomplete="name" placeholder="Your name" />
+        </label>
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label class="field">
+          <span class="field__label">Password</span>
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters" />
+        </label>
+        <button class="btn btn--lime btn--full btn--large" id="authSubmit" data-mode="login">Sign in</button>
+        <p class="join-hint"><button id="authModeToggle" type="button">Need an account? Create one</button></p>
+      </div>
+    </div>
+
+    <div class="modal-layer" id="createModal" hidden>
+      <div class="modal-scrim" data-close-modal="create"></div>
+      <div class="modal modal--create" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+        <button class="modal__close" data-close-modal="create" aria-label="Close create room dialog">
+          <svg><use href="#icon-close"></use></svg>
+        </button>
+
+        <div class="modal__body">
+          <div class="create-form">
+            <div class="modal__eyebrow"><span class="live-dot"></span> New auction room</div>
+            <h2 id="createTitle">Set the stage.</h2>
+            <p class="modal__lede">Pick your franchise and the room rules. You can change everything before the first bid.</p>
+
+            <label class="field">
+              <span class="field__label">Auction name</span>
+              <input id="roomNameInput" type="text" maxlength="34" value="Friday Night Cricket" placeholder="e.g. Sunday Super Auction" />
+            </label>
+
+            <div class="field">
+              <div class="field__label-row">
+                <span class="field__label">Your franchise</span>
+                <span class="field__hint">You’ll bid from this corner</span>
+              </div>
+              <div class="franchise-picker" id="franchisePicker"></div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <span class="field__label">Franchise purse</span>
+                <div class="summary-franchise" id="franchisePurseSummary">
+                  Loaded from the IPL 2027 team record
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__label">Squad size</span>
+                <div class="segmented" id="squadOptions">
+                  <button data-squad="9">9</button>
+                  <button data-squad="11" class="is-active">11</button>
+                  <button data-squad="13">13</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <span class="field__label">Bid timer</span>
+                <div class="segmented" id="timerOptions">
+                  <button data-timer="8">8s</button>
+                  <button data-timer="12" class="is-active">12s</button>
+                  <button data-timer="15">15s</button>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__label">CPU rivals</span>
+                <div class="segmented" id="cpuOptions">
+                  <button data-cpu="Casual">Casual</button>
+                  <button data-cpu="Sharp" class="is-active">Sharp</button>
+                  <button data-cpu="Ruthless">Ruthless</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="switch-row">
+              <span><strong>Fill empty seats with CPU</strong><small>Include all 10 IPL franchises</small></span>
+              <input type="checkbox" id="fillCpuToggle" checked />
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+
+            <button class="btn btn--lime btn--full btn--large" id="createRoomBtn">
+              Create room
+              <svg><use href="#icon-arrow-up-right"></use></svg>
+            </button>
+          </div>
+
+          <aside class="create-summary">
+            <div class="create-summary__badge"><svg><use href="#icon-gavel"></use></svg></div>
+            <div class="summary-label">Your room preview</div>
+            <h3 id="summaryRoomName">Friday Night Cricket</h3>
+            <div class="summary-team" id="summaryTeam">
+              <span class="summary-crest" style="--team: #2f7bff">M</span>
+              <div><strong>Mumbai Monarchs</strong><span>Your franchise</span></div>
+            </div>
+            <div class="summary-code">
+              <span>Room code</span>
+              <strong id="summaryCode">BID-4821</strong>
+              <button class="copy-btn" id="copyCodeBtn" aria-label="Copy room code"><svg><use href="#icon-check"></use></svg></button>
+            </div>
+            <div class="summary-stats">
+              <div><span>Purse</span><strong id="summaryPurse">₹100 Cr</strong></div>
+              <div><span>Squad</span><strong id="summarySquad">11</strong></div>
+              <div><span>Timer</span><strong id="summaryTimer">12s</strong></div>
+            </div>
+            <div class="summary-people">
+              <div class="avatar-stack">
+                <span style="--a: #c8ff3d">YOU</span>
+                <span style="--a: #ffc857">MK</span>
+                <span style="--a: #48e5ff">SV</span>
+                <span style="--a: #ff7da0">+5</span>
+              </div>
+                <p><strong>9 CPU rivals</strong><br />one for every remaining franchise</p>
+            </div>
+
+            <div class="summary-next">
+              <span class="summary-next__label">What happens next</span>
+              <ol>
+                <li><b>01</b><div><strong>Share the code</strong><span>Drop it in the group chat.</span></div></li>
+                <li><b>02</b><div><strong>Bid live</strong><span>282 lots. 10 IPL franchises. One room.</span></div></li>
+                <li><b>03</b><div><strong>Simulate the final</strong><span>Settle it on the pitch.</span></div></li>
+              </ol>
+            </div>
+
+            <div class="summary-note">
+              <svg><use href="#icon-sparkles"></use></svg>
+              <p>Room link and code are generated when you create the room.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-layer" id="joinModal" hidden>
+      <div class="modal-scrim" data-close-modal="join"></div>
+      <div class="modal modal--join" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+        <button class="modal__close" data-close-modal="join" aria-label="Close join room dialog">
+          <svg><use href="#icon-close"></use></svg>
+        </button>
+        <div class="join-icon"><svg><use href="#icon-users"></use></svg></div>
+        <div class="modal__eyebrow"><span class="live-dot"></span> Room invite</div>
+        <h2 id="joinTitle">Got a code?</h2>
+        <p class="modal__lede">Drop the room code from your group chat. Your franchise is waiting.</p>
+        <label class="field">
+          <span class="field__label">Room code</span>
+          <input id="joinCodeInput" class="code-input" type="text" maxlength="12" placeholder="BID-4821" autocomplete="off" />
+        </label>
+        <button class="btn btn--lime btn--full btn--large" id="joinRoomBtn">
+          Join the auction
+          <svg><use href="#icon-arrow-right"></use></svg>
+        </button>
+        <div class="join-or"><span>or</span></div>
+        <button class="btn btn--glass btn--full" data-open="create">Create your own room</button>
+        <p class="join-hint">Ask the room host for the current auction code.</p>
+      </div>
+    </div>
+
+    <div class="modal-layer" id="squadModal" hidden>
+      <div class="modal-scrim" data-close-modal="squad"></div>
+      <div class="modal modal--squad" role="dialog" aria-modal="true" aria-labelledby="squadTitle">
+        <button class="modal__close" data-close-modal="squad" aria-label="Close squad dialog">
+          <svg><use href="#icon-close"></use></svg>
+        </button>
+        <div class="modal__eyebrow"><span class="live-dot"></span> Your auction room</div>
+        <h2 id="squadTitle">Your squad.</h2>
+        <p class="modal__lede" id="squadLede">Every winning XI starts with one bid.</p>
+        <div class="squad-modal-stats">
+          <div><span>Players</span><strong id="modalSquadCount">0 / 11</strong></div>
+          <div><span>Spent</span><strong id="modalSquadSpent">₹0.00 Cr</strong></div>
+          <div><span>Purse left</span><strong id="modalSquadPurse">₹100.00 Cr</strong></div>
+          <div><span>Squad IQ</span><strong id="modalSquadRating">—</strong></div>
+        </div>
+        <div class="squad-modal-list" id="squadModalList">
+          <div class="squad-modal-empty">No players yet. Your first winning bid will show up here.</div>
+        </div>
+        <button class="btn btn--lime btn--full" data-close-modal="squad">Back to the auction</button>
+      </div>
+    </div>
+
+    <div class="modal-layer" id="resultModal" hidden>
+      <div class="modal-scrim" data-close-modal="result"></div>
+      <div class="modal modal--result" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div class="result-sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+        <div class="result-icon"><svg><use href="#icon-trophy"></use></svg></div>
+        <div class="modal__eyebrow"><span class="live-dot"></span> Auction complete</div>
+        <h2 id="resultTitle">That’s a wrap.</h2>
+        <p class="modal__lede" id="resultLede">Your XI is locked. Time to see how it stacks up.</p>
+        <div class="result-grid">
+          <div><span>Squad IQ</span><strong id="resultRating">—</strong></div>
+          <div><span>Players</span><strong id="resultPlayers">0</strong></div>
+          <div><span>Spent</span><strong id="resultSpent">₹0.00 Cr</strong></div>
+          <div><span>Purse left</span><strong id="resultPurse">₹0.00 Cr</strong></div>
+        </div>
+        <div class="result-squad" id="resultSquad"></div>
+        <div class="result-actions">
+          <button class="btn btn--lime btn--full" id="simulateMatchBtn">
+            <svg><use href="#icon-play"></use></svg>
+            Simulate the final
+          </button>
+          <button class="btn btn--glass btn--full" id="backToLobbyBtn">Back to lobby</button>
+        </div>
+        <p class="result-footnote">Real IPL 2027 player points. No real-money bidding.</p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast__icon"><svg><use href="#icon-check"></use></svg></span>
+      <span id="toastText">Room created. Good luck.</span>
+    </div>
+
+    <script src="app.js?v=duel-timeout-cpu-history-fix"></script>
+  </body>
+</html>

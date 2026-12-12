@@ -1,0 +1,10 @@
+{
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "deploy": {
+    "startCommand": "node dist/main",
+    "healthCheckPath": "/",
+    "healthCheckTimeout": 100
+  }
+}
