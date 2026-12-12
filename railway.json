@@ -3,7 +3,7 @@
     "dockerfile": "Dockerfile"
   },
   "deploy": {
-    "startCommand": "node dist/main",
+    "startCommand": "node dist/main.js",
     "healthCheckPath": "/",
     "healthCheckTimeout": 100
   }

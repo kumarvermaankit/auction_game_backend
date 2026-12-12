@@ -1,20 +1,24 @@
-FROM node:20-alpine
-
+# ---- Build stage: install dev deps and compile TypeScript ----
+FROM node:20-alpine AS build
 WORKDIR /app
 
-# Install NestJS CLI globally
-RUN npm install -g @nestjs/cli
-
-# Copy package files and install dependencies
 COPY package.json package-lock.json ./
-RUN npm install --production
+RUN npm ci
 
-# Copy source code
+COPY tsconfig.json nest-cli.json ./
 COPY src ./src
-COPY dist ./dist
+RUN npm run build
 
-# Expose the port
+# ---- Runtime stage: production deps + compiled output only ----
+FROM node:20-alpine AS runtime
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+COPY --from=build /app/dist ./dist
+
 EXPOSE 5003
-
-# Start the application
 CMD ["node", "dist/main.js"]
